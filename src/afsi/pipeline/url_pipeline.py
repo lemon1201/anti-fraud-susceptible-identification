@@ -13,9 +13,8 @@ def _predict_by_trained_model(req: URLPredictRequest, physical: dict, text: dict
         return None
 
     try:
-        from afsi.ml.fusion_models import load_bundle, predict_with_bundle
+        from afsi.inference.fusion_predictor import predict_fusion_prob
 
-        bundle = load_bundle(model_dir)
         x = np.array(
             [[
                 float(physical["whois_age_days"]),
@@ -26,7 +25,7 @@ def _predict_by_trained_model(req: URLPredictRequest, physical: dict, text: dict
             ]],
             dtype=float,
         )
-        return float(predict_with_bundle(bundle, [req.page_text], x)[0])
+        return float(predict_fusion_prob(model_dir, [req.page_text], x)[0])
     except Exception:
         return None
 

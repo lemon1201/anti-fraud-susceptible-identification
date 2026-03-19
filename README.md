@@ -42,3 +42,21 @@ python -m uvicorn afsi.api.app:app --reload --app-dir src --port 8020
 - `POST /user/susceptibility/predict`
 - `GET /blacklist/url`
 - `GET /blacklist/app`
+
+## 训练脚本（TF-IDF + BERT + RF）
+```bash
+# URL 模型训练
+python scripts/train_url_model.py --data data/seed/url_train_sample.csv --out artifacts/url --bert-model bert-base-chinese
+
+# APP 模型训练
+python scripts/train_app_model.py --data data/seed/app_train_sample.csv --out artifacts/app --bert-model bert-base-chinese
+```
+
+## 推理脚本
+```bash
+python scripts/predict_url.py --model-dir artifacts/url --url "http://198.12.1.1/login" --text "中奖返利联系客服" --whois-age-days 5 --domain-segments 4 --has-ip-in-domain 1
+
+python scripts/predict_app.py --model-dir artifacts/app --package-name "com.loan.fast" --text "极速贷款秒批到账" --permissions "READ_SMS|READ_CONTACTS|RECORD_AUDIO" --behavior-flags "domain-new|short-url"
+```
+
+> 说明：`/url/predict` 与 `/app/predict` 会优先加载 `artifacts/` 中训练好的模型；若模型不存在则自动走规则兜底。

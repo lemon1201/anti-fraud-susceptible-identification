@@ -1,0 +1,7 @@
+url,page_text,whois_age_days,domain_segments,has_at_symbol,has_ip_in_domain,label
+http://safe-bank.com,官方银行服务页面,1200,2,0,0,0
+http://promo-gift-88.com,中奖返利请联系客服领取大奖,10,4,0,0,1
+http://loan-fast-top.cn,极速贷款秒批到账,20,3,0,0,1
+http://gov-service.cn,政务公开服务平台,1500,2,0,0,0
+http://198.12.1.1/login,账号异常请点击链接解冻并输入验证码,5,4,0,1,1
+http://edu-campus.cn,高校教务系统公告,1800,2,0,0,0

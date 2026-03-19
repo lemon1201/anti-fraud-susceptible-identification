@@ -1,0 +1,7 @@
+app_name,package_name,app_text,permissions,behavior_flags,label
+安心银行,com.safe.bank,官方银行客户端安全支付,"READ_CONTACTS","",0
+极速贷款,com.loan.fast,极速贷款秒批到账低息,"READ_SMS|READ_CONTACTS|RECORD_AUDIO","domain-new|short-url",1
+兼职返利,com.parttime.rebate,刷单返利轻松赚钱,"READ_SMS|READ_CALL_LOG","domain-new",1
+城市公交,com.city.bus,公交查询与出行,"ACCESS_FINE_LOCATION","",0
+中奖助手,com.win.helper,中奖客服在线兑奖,"READ_SMS|READ_CONTACTS","short-url",1
+天气预报,com.weather.app,实时天气和空气质量,"ACCESS_FINE_LOCATION","",0
